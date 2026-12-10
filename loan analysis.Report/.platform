@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "loan analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8beaf397-941e-41ed-8ced-37c899e9bf7f"
+  }
+}

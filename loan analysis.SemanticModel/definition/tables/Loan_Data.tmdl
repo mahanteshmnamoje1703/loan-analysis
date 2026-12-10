@@ -1,0 +1,240 @@
+table Loan_Data
+	lineageTag: 3787b778-0072-4faf-a63e-35bc32fae1f3
+
+	measure 'Total Loan Amount' = SUM('Loan_Data'[Loan Amount (INR)])
+		formatString: 0
+		lineageTag: 9ec5110f-e930-4bd2-a244-a20f7d52a372
+
+	measure 'Total Outstanding' = SUM('Loan_Data'[Outstanding Amount (INR)])
+		formatString: 0
+		lineageTag: 0613c624-2c6a-4ae6-9f37-4cf036995169
+
+	measure 'Total Collected' = SUM(Loan_Data[Amount Paid (INR)])
+		formatString: 0
+		lineageTag: 372b9f37-0b6c-40c3-897e-0dbe511a2d2d
+
+	measure 'Total Loan' = DISTINCTCOUNT(Loan_Data[Loan ID])
+		formatString: #,0
+		lineageTag: 00364e02-3d96-4009-a3ff-f877aa079da3
+
+	measure 'Average loan Amount' = AVERAGE(Loan_Data[Loan Amount (INR)])
+		lineageTag: 4312c022-c5ae-40b8-8721-511eeaebedd4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'NPA Loans' = CALCULATE(DISTINCTCOUNT(Loan_Data[Loan ID]),'Loan_Data'[Payment Status]="default/NPA")
+		formatString: 0
+		lineageTag: 4c68aecb-041b-497e-80ff-7c8e87fb82ea
+
+	measure 'NPA Percentage' = DIVIDE([NPA Loans],[Total Loan],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c0a1ed8f-b361-4afc-a7e2-8edb4751eff2
+
+	column 'Customer ID'
+		dataType: string
+		lineageTag: a49ab411-2360-47d6-b947-0469dd5fd236
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loan ID'
+		dataType: string
+		lineageTag: 1d8e7ebb-15ef-4d0f-b9bf-c03619685ff7
+		summarizeBy: none
+		sourceColumn: Loan ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: b270e20d-414b-40f0-bd5e-c893a5ec9aac
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 6b7e69a0-5f43-46b5-9853-96b95f84e66d
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occupation
+		dataType: string
+		lineageTag: 4301c008-6f80-4bcb-8523-4c331e10922b
+		summarizeBy: none
+		sourceColumn: Occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 0fc7d456-ae17-4731-ba05-9b208f9464b3
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Branch
+		dataType: string
+		lineageTag: cd0f9478-549d-4e3e-ae44-1d7ec9af7450
+		summarizeBy: none
+		sourceColumn: Branch
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Annual Income (INR)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 376e1ed6-d34d-4ea2-b459-81836b8f5c1a
+		summarizeBy: sum
+		sourceColumn: Annual Income (INR)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Credit Score'
+		dataType: int64
+		formatString: 0
+		lineageTag: 95a3c7d4-12d1-412d-9e3a-fdc39e194e98
+		summarizeBy: sum
+		sourceColumn: Credit Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loan Type'
+		dataType: string
+		lineageTag: 0ac2d8f4-2bb7-489c-bdb6-63c8eab450b2
+		summarizeBy: none
+		sourceColumn: Loan Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loan Amount (INR)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6285ca3b-91c8-4576-99b1-7903037c8d27
+		summarizeBy: sum
+		sourceColumn: Loan Amount (INR)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Interest Rate (%)'
+		dataType: double
+		lineageTag: 798313e5-cc06-44b4-bddd-5cc73b6cd991
+		summarizeBy: sum
+		sourceColumn: Interest Rate (%)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tenure (Months)'
+		dataType: int64
+		formatString: 0
+		lineageTag: f79d1451-42d1-4595-81bc-957452035b0c
+		summarizeBy: sum
+		sourceColumn: Tenure (Months)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EMI (INR)'
+		dataType: int64
+		formatString: 0
+		lineageTag: d87bb2e4-cc0b-4da5-9d2a-c9bce988f26b
+		summarizeBy: sum
+		sourceColumn: EMI (INR)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loan Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2fc5f2e7-e356-442e-98ac-a23b73d03226
+		summarizeBy: none
+		sourceColumn: Loan Date
+
+		variation Variation
+			isDefault
+			relationship: ad789f95-a8cb-449d-a5e7-32a5ab212bc8
+			defaultHierarchy: LocalDateTable_b6fefc1e-6df7-42e2-a3bf-4f070e203fdc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Amount Paid (INR)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 592989bb-b499-4d75-a092-3090b777fbb1
+		summarizeBy: sum
+		sourceColumn: Amount Paid (INR)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outstanding Amount (INR)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b4ea1d5-e252-4fa4-938b-14f525b42a03
+		summarizeBy: sum
+		sourceColumn: Outstanding Amount (INR)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Past Due'
+		dataType: int64
+		formatString: 0
+		lineageTag: eadb24d4-6fcd-406f-af81-5c876bca5b86
+		summarizeBy: sum
+		sourceColumn: Days Past Due
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Status'
+		dataType: string
+		lineageTag: f9e3c45a-fe9d-4773-8905-22091d30c6af
+		summarizeBy: none
+		sourceColumn: Payment Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group '
+		dataType: string
+		lineageTag: 5411ec63-29e2-4e10-8ce6-0594e2dcb559
+		summarizeBy: none
+		sourceColumn: "Age Group "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Income Group'
+		dataType: string
+		lineageTag: 68d2e764-6c7d-427e-93bb-771438e40403
+		summarizeBy: none
+		sourceColumn: Income Group
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Loan_Data = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\hp\Downloads\loan_credit_risk_synthetic_dataset.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Loan_Data", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Customer ID", type text}, {"Loan ID", type text}, {"Age", Int64.Type}, {"Gender", type text}, {"Occupation", type text}, {"City", type text}, {"Branch", type text}, {"Annual Income (INR)", Int64.Type}, {"Credit Score", Int64.Type}, {"Loan Type", type text}, {"Loan Amount (INR)", Int64.Type}, {"Interest Rate (%)", type number}, {"Tenure (Months)", Int64.Type}, {"EMI (INR)", Int64.Type}, {"Loan Date", type date}, {"Amount Paid (INR)", Int64.Type}, {"Outstanding Amount (INR)", Int64.Type}, {"Days Past Due", Int64.Type}, {"Payment Status", type text}}),
+				  #"Removed duplicates" = Table.Distinct(#"Changed column type", {"Loan ID"}),
+				  #"Inserted conditional column" = Table.AddColumn(#"Removed duplicates", "Age Group", each if [Age] = 25 then "18-25" else if [Age] = 35 then "26-35" else if [Age] = 45 then "36-45" else if [Age] = 55 then "46-55" else "56-65"),
+				  #"Inserted conditional column 1" = Table.AddColumn(#"Inserted conditional column", "Income Group", each if [#"Annual Income (INR)"] < 200000 then "Low Income" else if [#"Annual Income (INR)"] <= 500000 then "Middle Income" else if [#"Annual Income (INR)"] <= 1000000 then "High Income" else "Very High income"),
+				  #"Removed columns" = Table.RemoveColumns(#"Inserted conditional column 1", {"Age Group"}),
+				  #"Inserted conditional column 2" = Table.AddColumn(#"Removed columns", "Age Group ", each if [Age] <= 25 then "18-25" else if [Age] <= 35 then "26-35" else if [Age] <= 45 then "36-45" else if [Age] <= 55 then "46-55" else "56-65"),
+				  #"Reordered columns" = Table.ReorderColumns(#"Inserted conditional column 2", {"Customer ID", "Loan ID", "Age", "Gender", "Occupation", "City", "Branch", "Annual Income (INR)", "Credit Score", "Loan Type", "Loan Amount (INR)", "Interest Rate (%)", "Tenure (Months)", "EMI (INR)", "Loan Date", "Amount Paid (INR)", "Outstanding Amount (INR)", "Days Past Due", "Payment Status", "Age Group ", "Income Group"})
+				in
+				  #"Reordered columns"
+
+	annotation PBI_ResultType = Table
+

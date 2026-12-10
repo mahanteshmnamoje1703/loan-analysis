@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Loan_Data"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Loan_Data
+ref table DateTableTemplate_34a3aa0a-ae85-455b-8c3b-4eb80c576a1e
+ref table LocalDateTable_b6fefc1e-6df7-42e2-a3bf-4f070e203fdc
+
+ref cultureInfo en-US
+

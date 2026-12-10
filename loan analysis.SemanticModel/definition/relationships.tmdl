@@ -1,0 +1,5 @@
+relationship ad789f95-a8cb-449d-a5e7-32a5ab212bc8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Loan_Data.'Loan Date'
+	toColumn: LocalDateTable_b6fefc1e-6df7-42e2-a3bf-4f070e203fdc.Date
+
